@@ -1,0 +1,10 @@
+# Local tooling and editor files
+.claude/
+.vscode/
+.idea/
+*.log
+
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
