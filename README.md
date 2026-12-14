@@ -1,6 +1,6 @@
 # Samriddhi – A Learning Foundation: website
 
-A fast, modern, animated website (31 pages + 404) for Samriddhi, built from the content of
+A fast, carefully art-directed website (31 pages + 404) for Samriddhi, built from the content of
 https://samriddhi-learning.bolt.host/. It is written in plain **HTML, CSS and JavaScript**: no
 frameworks, no build step, no Python and no Node. Edit the files and upload the folder.
 
@@ -11,13 +11,14 @@ frameworks, no build step, no Python and no Node. Edit the files and upload the 
 | `index.html` | Home page |
 | `about/`, `programmes/`, `who-we-support/`, `centres/`, `stories/`, `admissions/`, `faq/`, `get-involved/`, `contact/`, `privacy-policy/` | One folder per page, each with its own `index.html` (clean URLs such as `/programmes/speech-therapy/`) |
 | `404.html` | "Page not found" page |
-| `assets/css/style.css` | The whole design: colours, layout, animations |
-| `assets/js/main.js` | All interactivity: menu, scroll animations, support finder, filters, carousel, FAQ, videos, maps, form |
-| `assets/img/` | Logos, the activity poster, icons and the social-share image (`og-image.jpg`) |
+| `assets/css/style.css` | The whole design: colours, type, layout, the gentle scroll fade |
+| `assets/js/main.js` | All interactivity: menu, support finder, filters, carousel, FAQ, videos, maps, form, scroll fade |
+| `assets/img/` | Logos, the activity poster (`vocational-group.*`), the six classroom photos cut from it (`vocational-photos.*`), icons and the social-share image (`og-image.jpg`) |
 | `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `site.webmanifest` | Files for Google, Bing and AI assistants |
 | `_headers`, `.htaccess` | Hosting settings (caching, HTTPS, security). `_headers` is for Netlify/Cloudflare, `.htaccess` for Apache/cPanel/Hostinger |
 | `source-assets/` | The original images downloaded from the current site (not used by the pages) |
 | `CONTENT-REVIEW.md` | Facts to confirm before launch, and next steps for SEO |
+| `DESIGN-DIRECTION.md` | The design audit and the visual direction the site follows |
 
 ## Preview
 
@@ -34,10 +35,10 @@ python -m http.server 8090
 - **Header, menu and footer** are repeated in every page (good for SEO and speed). To change them everywhere, use
   "Find in files / Replace in files" in your editor (VS Code: `Ctrl+Shift+H`).
 - **Phone, email or address:** find and replace across all files (this also updates the structured data Google reads).
-- **Colours:** change the variables at the top of `assets/css/style.css` (`--primary`, `--sky`, `--mint`, `--sun`, `--rose`
-  and the `--grad…` gradients). The whole site follows.
+- **Colours and fonts:** change the variables at the top of `assets/css/style.css` (`--paper`, `--sand`, `--ink`, `--rust`,
+  `--marigold`, `--river`, `--serif`, `--sans`). The whole site follows. Keep body text at least 4.5:1 contrast against its background.
 - **After editing `style.css` or `main.js`:** change the version number after `?v=` in the pages so returning visitors get the
-  new file. Replace `style.css?v=ec7faf` (or `main.js?v=516cdc`) in all files with any new value, e.g. `style.css?v=2`.
+  new file. Replace `style.css?v=77cf8f` (or `main.js?v=390e67`) in all files with any new value, e.g. `style.css?v=2`.
 - **Enquiry form delivery:** right now the form opens the visitor's email app with the message filled in. For direct
   delivery to your inbox, create a free form endpoint (for example Web3Forms or Formspree) and add
   `data-endpoint="https://…your endpoint…"` to the `<form id="enquiry-form" …>` tag in `contact/index.html`.
@@ -55,19 +56,46 @@ python -m http.server 8090
 
 After launch, submit `https://your-domain/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-## Design and interactivity
+## Design
 
-- Calm, friendly palette: soft violet, sky blue and mint, with warm sunshine and rose accents taken from the logo.
-- Plus Jakarta Sans font, loaded without blocking the page.
-- Live motion: drifting colour "aurora" backgrounds, a morphing blob and orbiting rings behind the hero image,
-  floating glass badges that follow the mouse, a 3D-tilting hero photo, a typewriter line naming the conditions supported,
-  an endless programmes ticker, counting numbers and a wave divider.
-- Scroll effects: sections fade and slide in one by one, the "how it works" timeline fills in, a gradient reading-progress
-  bar, a glass header that hides when you scroll down and comes back when you scroll up, and a back-to-top button with a progress ring.
-- Interactive: a **support finder** (pick age and needs → suggested programmes), programme **filters** by age,
-  a draggable stories **carousel**, smooth FAQ accordions, cards with cursor spotlight and tilt, magnetic and rippling buttons,
-  click-to-load Facebook videos and Google Maps, and a full-screen mobile menu with a sticky Call / WhatsApp / Enquire bar.
-- Respects "reduce motion" settings; all content stays readable without JavaScript.
+The full reasoning is in `DESIGN-DIRECTION.md`. In short:
+
+- **Colour:** warm paper (`#FBF8F3`) and sand, deep ink (`#1D2B33`) for headings and the dark contact band, and the two
+  colours of the logo: a deepened orange (rust `#A8481A`) for buttons and labels, the logo's marigold for thin rules,
+  and a deepened logo blue for links. No gradients. Every text colour passes WCAG AA contrast.
+- **Type:** Literata (a warm book serif) for headings, and Atkinson Hyperlegible Next for body text. Atkinson was designed
+  by the Braille Institute so that similar letters and numbers cannot be confused, which is why zeros carry a small slash.
+  Both load from Google Fonts without blocking the page.
+- **Layout:** ruled lists and open text columns instead of grids of boxed cards, asymmetric section headings, and one
+  dark band per page with the phone numbers set large. Only real tools (the support finder, the form, maps, story cards)
+  sit in a frame.
+- **Motion:** sections fade in gently once as they reach the screen, and FAQs open smoothly. Nothing floats, tilts or loops.
+  Visitors who ask their device to reduce motion see no animation at all.
+- **Interactive:** a **support finder** (pick age and needs → suggested programmes), programme **filters** by age,
+  a stories **carousel** (arrows or drag), click-to-load Facebook videos and Google Maps, and a full-screen mobile menu
+  with a sticky Call / WhatsApp / Enquire bar. All content stays readable without JavaScript.
+
+## Adding your own photos
+
+The site currently shows the only real photographs available: the vocational group poster from the Facebook page, and
+the six classroom photos cut from it. Real photos of your classrooms, teachers, therapy rooms and activities (taken with
+parents' written consent) are the biggest improvement still to make. No stock photos are used, and none should be.
+
+1. Export each photo at least **1200 px wide**, saved as WebP (and JPG as a fallback if you like), into `assets/img/`.
+2. Use the photo block that is already in the pages, and change the file, size, description and caption:
+
+```html
+<figure class="photo mounted">
+  <img src="../assets/img/your-photo.webp" alt="Describe what is happening, e.g. A teacher and a learner sorting coins at a table"
+       width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>A short, honest caption: who, what and where.</figcaption>
+</figure>
+```
+
+3. Write `alt` text that describes the scene, and a caption that says what really happened. Don't name children without
+   their parents' permission.
+4. Good places for photos: the home page first screen (in place of the poster), "How Samriddhi began" on the About page,
+   each centre page (the building and the rooms), and the "Families as partners" part of each programme page.
 
 ## SEO, AEO and GEO (built in)
 

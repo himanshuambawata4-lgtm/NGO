@@ -34,10 +34,23 @@ Please confirm or correct the items below. Everything is edited directly in the 
 
 1. **Your own domain** (e.g. samriddhifoundation.org): replace `https://samriddhi-learning.bolt.host` in all files, then deploy.
 2. **YouTube channel**: add it next to the Facebook and Instagram links (top bar, footer, social tiles) and to the `sameAs` list in the JSON-LD.
-3. **Real photos** of your centres, classrooms and activities (with parents’ consent). Right now the site uses the one activity poster from the current site plus illustrated cards. Photos of real learners and staff are the single biggest trust upgrade. Save them as WebP in `assets/img/` with `width`, `height` and `alt` set.
+3. **Real photos** of your centres, classrooms, teachers and activities (with parents’ written consent). Right now the site uses the one activity poster from the current site, and the six small classroom photos cut from it. The redesign leaves room for photos throughout. Photos of real learners and staff are the single biggest trust upgrade. See "Adding your own photos" in `README.md`.
 4. **Google Business Profile** for both centres, with exactly the same name, address and phone as on the site. This is the most important step for “special school near me” searches.
 5. **Google Search Console + Bing Webmaster Tools**: verify the domain and submit `/sitemap.xml`.
 6. **Enquiry form delivery**: add a `data-endpoint` from a free form service (Web3Forms or Formspree) to the form in `contact/index.html` (see README).
 7. **Team page**: names, roles and qualifications of your educators and therapists strengthen trust (E-E-A-T) a lot.
 8. **Regular stories**: one new story or parent guide a month (copy a folder in `stories/`) keeps Google crawling the site and gives AI assistants more to cite.
 9. **Reviews**: ask happy families to review you on Google. Reviews feed local rankings and AI answers.
+
+## 4. Wording changed in the redesign (please check)
+
+- Slogan-style headings were replaced with plain descriptions, for example "Room to learn. Space to grow." became
+  "Eight programmes, planned around each child", and "Small moments. Big meaning." became "From our classrooms".
+- The original taglines are kept but used once each, where they read naturally: "Every small step is a big beginning."
+  introduces the admission steps on the home page, "When a learner feels seen, they begin to see what is possible." sits
+  beside the founder, and "Learning with purpose. Living with possibility." stays in the footer.
+- The quote boxes that repeated these lines on all eight programme pages were removed.
+- The home page now opens with: "Special education and therapy for children who learn differently." Please confirm that
+  you are happy with the word "differently" (it echoes your own line "Learning differently. Living fully.").
+- The home page facts strip says: since 2005, two centres, 8 programmes, led by Dr. Swati Suri Katiyal. All are taken
+  from the existing content. No numbers, testimonials or stories were added.

@@ -1,12 +1,12 @@
 /* =====================================================================
-   Samriddhi – A Learning Foundation | interactions & motion
+   Samriddhi – A Learning Foundation | site behaviour
    Plain JavaScript, no libraries. Loaded with "defer".
+   Motion is kept to a short fade as sections appear, and the FAQ.
    ===================================================================== */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, w = window;
   var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = w.matchMedia('(hover: hover) and (pointer: fine)').matches;
   w.__rv = 1;
 
   var $ = function (s, c) { return (c || d).querySelector(s); };
@@ -29,19 +29,13 @@
   }
   fixLocal();
 
-  /* ---------- Header state, scroll progress, back-to-top ---------- */
-  var lastY = w.scrollY, ticking = false, toTop = $('.to-top');
+  /* ---------- Header shadow and back-to-top ---------- */
+  var ticking = false, toTop = $('.to-top');
   function onScroll() {
-    var y = w.scrollY, max = root.scrollHeight - root.clientHeight;
-    var p = max > 0 ? Math.min(1, y / max) : 0;
-    root.style.setProperty('--p', p.toFixed(4));
+    var y = w.scrollY;
     root.classList.toggle('scrolled', y > 10);
-    if (!root.classList.contains('nav-open')) {
-      root.classList.toggle('hdr-hide', y > 420 && y > lastY + 4);
-      if (y < lastY - 4) root.classList.remove('hdr-hide');
-    }
-    if (toTop) toTop.classList.toggle('show', y > 700);
-    lastY = y; ticking = false;
+    if (toTop) toTop.classList.toggle('show', y > 900);
+    ticking = false;
   }
   w.addEventListener('scroll', function () { if (!ticking) { ticking = true; raf(onScroll); } }, { passive: true });
   onScroll();
@@ -51,7 +45,6 @@
   var toggle = $('.nav-toggle'), nav = $('#primary-nav'), hdr = $('.site-header');
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
-      root.classList.remove('hdr-hide');
       nav.style.top = Math.max(0, hdr.getBoundingClientRect().bottom) + 'px';
       var open = root.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -76,138 +69,31 @@
     });
   });
 
-  /* ---------- Scroll reveal (staggered) ---------- */
-  var revealSel = ['.section-head', '.card', '.split > *', '.steps > li', '.faq details', '.fact', '.stat',
-    '.quote', '.founder-card', '.social-tile', '.answer', '.table-wrap', '.inline-cta', '.cta-band', '.finder',
-    '.map', '.panel', '.tags li', '.checks li', '.prose > h2', '.prose > p', '.prose > ul', '.prose > ol',
-    '.prose > blockquote', '.carousel', '.cred-list li', '.toc', '.help-card', '.e404'].join(',');
+  /* ---------- Gentle reveal: blocks fade in once as they reach the screen ---------- */
+  var revealSel = ['.section-head', '.label-col > *', '.split > *', '.grid > *', '.index', '.steps', '.faq-layout > *',
+    '.founder-card > *', '.finder', '.carousel', '.inline-cta', '.table-wrap', '.mv', '.ruled', '.social-big', '.photo',
+    '.cb-grid > *', '.e404'].join(',');
   var revealEls = $$(revealSel).filter(function (el) {
-    return !el.closest('.hero, .page-hero, .site-footer, .site-header, .rv');
+    return !el.closest('.hero, .page-hero, .site-footer, .site-header, .prose');
+  }).filter(function (el, i, all) {
+    for (var p = el.parentElement; p; p = p.parentElement) if (all.indexOf(p) > -1) return false;
+    return true;
   });
   revealEls.forEach(function (el) {
     el.classList.add('rv');
-    if (el.matches('.split > :first-child')) el.classList.add('rv-left');
-    if (el.matches('.stat, .social-tile, .cta-band, .finder')) el.classList.add('rv-zoom');
     var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('rv'); });
-    el.style.setProperty('--i', Math.min(sibs.indexOf(el), 8));
+    el.style.setProperty('--i', Math.min(sibs.indexOf(el), 3));
   });
   if ('IntersectionObserver' in w && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
     revealEls.forEach(function (el) { io.observe(el); });
-    $$('.steps.h').forEach(function (el) { io.observe(el); });
-    $$('[data-count]').forEach(function (el) { io.observe(el); });
   } else {
     root.classList.add('rv-done');
-    $$('.steps.h').forEach(function (el) { el.classList.add('in'); });
   }
-
-  /* ---------- Animated counters ---------- */
-  function runCounter(el) {
-    var end = parseFloat(el.getAttribute('data-count')), suffix = el.getAttribute('data-suffix') || '';
-    var start = el.hasAttribute('data-from') ? parseFloat(el.getAttribute('data-from')) : 0;
-    if (reduce) { el.textContent = end + suffix; return; }
-    var t0 = null, dur = 1600;
-    function step(t) {
-      if (!t0) t0 = t;
-      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      el.textContent = Math.round(start + (end - start) * e) + suffix;
-      if (k < 1) raf(step);
-    }
-    raf(step);
-  }
-  if ('MutationObserver' in w) {
-    $$('[data-count]').forEach(function (el) {
-      var mo = new MutationObserver(function () {
-        if (el.classList.contains('in')) { mo.disconnect(); runCounter(el); }
-      });
-      mo.observe(el, { attributes: true, attributeFilter: ['class'] });
-      if (reduce || !('IntersectionObserver' in w)) runCounter(el);
-    });
-  }
-
-  /* ---------- Typewriter ---------- */
-  $$('[data-typed]').forEach(function (el) {
-    var words = el.getAttribute('data-typed').split('|'), wi = 0, ci = words[0].length, del = true;
-    if (reduce) return;
-    function tick() {
-      var word = words[wi];
-      if (del) {
-        ci--; el.textContent = word.slice(0, ci);
-        if (ci <= 0) { del = false; wi = (wi + 1) % words.length; return setTimeout(tick, 300); }
-        return setTimeout(tick, 38);
-      }
-      ci++; el.textContent = words[wi].slice(0, ci);
-      if (ci >= words[wi].length) { del = true; return setTimeout(tick, 1900); }
-      setTimeout(tick, 70);
-    }
-    setTimeout(tick, 2200);
-  });
-
-  /* ---------- Card spotlight + 3D tilt ---------- */
-  if (finePointer && !reduce) {
-    d.addEventListener('pointermove', function (e) {
-      var card = e.target.closest && e.target.closest('.card, .stat, .fact');
-      if (!card) return;
-      var r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      card.style.setProperty('--mx', x + 'px');
-      card.style.setProperty('--my', y + 'px');
-      if (card.hasAttribute('data-tilt')) {
-        card.style.setProperty('--ry', ((x / r.width - 0.5) * 7).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', ((0.5 - y / r.height) * 7).toFixed(2) + 'deg');
-      }
-    }, { passive: true });
-
-    /* Hero: photo tilt, chip parallax, cursor glow */
-    var hero = $('.hero');
-    if (hero) {
-      var photo = $('.hero-photo', hero), chips = $$('[data-depth]', hero), spot = $('.spot', hero);
-      hero.addEventListener('pointermove', function (e) {
-        var r = hero.getBoundingClientRect();
-        var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-        if (spot) { spot.style.setProperty('--gx', (e.clientX - r.left) + 'px'); spot.style.setProperty('--gy', (e.clientY - r.top) + 'px'); }
-        if (photo) {
-          photo.style.setProperty('--ry', (nx * 14).toFixed(2) + 'deg');
-          photo.style.setProperty('--rx', (-ny * 12).toFixed(2) + 'deg');
-          photo.style.setProperty('--hx', ((nx + 0.5) * 100) + '%');
-          photo.style.setProperty('--hy', ((ny + 0.5) * 100) + '%');
-        }
-        chips.forEach(function (c) {
-          var k = parseFloat(c.getAttribute('data-depth'));
-          c.style.setProperty('--px', (nx * k).toFixed(1) + 'px');
-          c.style.setProperty('--py', (ny * k).toFixed(1) + 'px');
-        });
-      });
-      hero.addEventListener('pointerleave', function () {
-        if (photo) { photo.style.setProperty('--rx', '0deg'); photo.style.setProperty('--ry', '0deg'); }
-        chips.forEach(function (c) { c.style.setProperty('--px', '0px'); c.style.setProperty('--py', '0px'); });
-      });
-    }
-
-    /* Magnetic buttons */
-    $$('[data-magnetic]').forEach(function (b) {
-      b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' +
-          ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px)';
-      });
-      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-    });
-  }
-
-  /* ---------- Button ripple ---------- */
-  d.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.btn');
-    if (!b || reduce) return;
-    var r = b.getBoundingClientRect(), s = Math.max(r.width, r.height), span = d.createElement('span');
-    span.className = 'ripple';
-    span.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
-    b.appendChild(span);
-    setTimeout(function () { span.remove(); }, 700);
-  });
 
   /* ---------- FAQ: smooth open / close ---------- */
   $$('.faq details').forEach(function (det) {
@@ -277,7 +163,7 @@
         Array.prototype.forEach.call(target.children, function (card, i) {
           var show = f === 'all' || (card.getAttribute('data-tags') || '').indexOf(f) > -1;
           card.classList.toggle('is-hidden', !show);
-          if (show) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); card.style.animationDelay = (i * 40) + 'ms'; }
+          if (show && !reduce) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
         });
       });
     });
@@ -309,10 +195,9 @@
       out.innerHTML = list.map(function (slug, i) {
         var p = data[slug];
         return '<a class="rec' + (i === 0 ? ' first' : '') + '" style="--i:' + i + '" href="' + link(slug) + '">' +
-          '<span class="chip-ico tone-' + p.tone + '"><svg class="ico" aria-hidden="true"><use href="#i-' + p.icon + '"/></svg></span>' +
           '<span><b>' + p.name + (i === 0 ? '<span class="pill">Start here</span>' : '') + '</b><small>' + p.short + '</small></span>' +
           '<svg class="ico go" aria-hidden="true"><use href="#i-arrow"/></svg></a>';
-      }).join('') + '<p class="muted" style="margin:6px 0 0;font-size:.9rem">These are suggestions, not a diagnosis. ' +
+      }).join('') + '<p class="finder-note">These are suggestions, not a diagnosis. ' +
         'Every plan is made together with you after a first conversation.</p>';
     };
     finder.addEventListener('change', render);
