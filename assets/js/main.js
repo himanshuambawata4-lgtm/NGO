@@ -258,26 +258,22 @@
     w.addEventListener('hashchange', fromHash);
   });
 
-  /* ---------- Donation pop-up: shown once, a few seconds after a new visitor arrives ---------- */
+  /* ---------- Donation pop-up: shown a few seconds after every page load and reload ---------- */
   var pop = d.getElementById('donate-pop');
   if (pop && typeof pop.showModal === 'function') {
-    var KEY = 'samriddhi-donate-pop', DAYS = 14, last = 0;
-    var remember = function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (err) { /* storage blocked */ } };
-    try { last = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (err) { last = -1; }
+    var DELAY = 5000;   // milliseconds after the page loads
     var path = location.pathname;
     var skip = /\/(donate|contact|privacy-policy)\/(index\.html)?$/.test(path) || /404\.html$/.test(path);
-    if (/\/donate\/(index\.html)?$/.test(path)) remember();
-    if (!skip && last >= 0 && Date.now() - last > DAYS * 864e5) {
+    if (!skip) {
       var wide = w.matchMedia('(min-width: 900px)');
       var openPop = function () {
         if (pop.open) return;
         var a = d.activeElement;
         if (root.classList.contains('nav-open') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return setTimeout(openPop, 4000);
-        remember();
         if (wide.matches) pop.showModal(); else pop.show();
         root.classList.add('pop-open');
       };
-      setTimeout(openPop, 5000);
+      setTimeout(openPop, DELAY);
     }
     pop.addEventListener('close', function () { root.classList.remove('pop-open'); });
     $$('[data-pop-close]', pop).forEach(function (b) { b.addEventListener('click', function () { pop.close(); }); });

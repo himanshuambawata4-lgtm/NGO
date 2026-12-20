@@ -66,7 +66,7 @@ Please confirm or correct the items below. Everything is edited directly in the 
 - **Cheques:** the exact name cheques and demand drafts should be made payable to. The page tells donors to post them
   to the Aliganj, Lucknow head office: confirm that address is right for cheques.
 - **The pop-up** says donations help pay for learning materials, therapy resources and vocational activities. Change
-  this if your funds are used differently. It appears once per visitor, then not again for 14 days.
+  this if your funds are used differently. It appears 5 seconds after every page load and reload (except on the donate, contact and privacy pages).
 - Does Samriddhi have **80G and 12A** registration? If yes, share the numbers and we will add a tax-benefit note and an FAQ.
 - Do you send **receipts** to donors? If yes, the page can say so. It does not promise receipts today.
 - Remove any payment method you do not want to offer.

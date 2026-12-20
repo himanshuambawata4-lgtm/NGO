@@ -38,7 +38,7 @@ python -m http.server 8090
 - **Colours and fonts:** change the variables at the top of `assets/css/style.css` (`--paper`, `--sand`, `--ink`, `--rust`,
   `--marigold`, `--river`, `--serif`, `--sans`). The whole site follows. Keep body text at least 4.5:1 contrast against its background.
 - **After editing `style.css` or `main.js`:** change the version number after `?v=` in the pages so returning visitors get the
-  new file. Replace `style.css?v=b62aa0` (or `main.js?v=de71dc`) in all files with any new value, e.g. `style.css?v=2`.
+  new file. Replace `style.css?v=b62aa0` (or `main.js?v=fb1cb7`) in all files with any new value, e.g. `style.css?v=2`.
 - **Enquiry form delivery:** right now the form opens the visitor's email app with the message filled in. For direct
   delivery to your inbox, create a free form endpoint (for example Web3Forms or Formspree) and add
   `data-endpoint="https://…your endpoint…"` to the `<form id="enquiry-form" …>` tag in `contact/index.html`.
@@ -77,10 +77,10 @@ The full reasoning is in `DESIGN-DIRECTION.md`. In short:
 
 ## Donations: the pop-up and the donate page
 
-**The pop-up.** A first-time visitor sees a short "Will you support our work?" box 5 seconds after arriving. On
-computers it appears in the middle of the screen; on phones it sits above the bottom bar so the page stays usable.
-It shows once, then stays away for 14 days, and never appears on the donate, contact or privacy pages. To change
-the timing, edit `DAYS = 14` and `setTimeout(openPop, 5000)` in `assets/js/main.js`. To switch it off, delete the
+**The pop-up.** Visitors see a short "Will you support our work?" box 5 seconds after any page loads or is reloaded.
+On computers it appears in the middle of the screen; on phones it sits above the bottom bar so the page stays usable.
+It never appears on the donate, contact or privacy pages. To change the delay, edit `DELAY = 5000` (milliseconds) in
+`assets/js/main.js`. To switch it off, delete the
 `<dialog class="donate-pop" …>…</dialog>` block from the pages.
 
 **The donate page** (`donate/index.html`) has four tabs: UPI, Card / net banking, Bank transfer and Cheque / DD. Every
