@@ -1,6 +1,6 @@
 # Samriddhi – A Learning Foundation: website
 
-A fast, carefully art-directed website (31 pages + 404) for Samriddhi, built from the content of
+A fast, carefully art-directed website (34 pages + 404) for Samriddhi, built from the content of
 https://samriddhi-learning.bolt.host/. It is written in plain **HTML, CSS and JavaScript**: no
 frameworks, no build step, no Python and no Node. Edit the files and upload the folder.
 
@@ -9,7 +9,7 @@ frameworks, no build step, no Python and no Node. Edit the files and upload the 
 | Path | What it is |
 |---|---|
 | `index.html` | Home page |
-| `about/`, `programmes/`, `who-we-support/`, `centres/`, `stories/`, `admissions/`, `faq/`, `get-involved/`, `contact/`, `privacy-policy/` | One folder per page, each with its own `index.html` (clean URLs such as `/programmes/speech-therapy/`) |
+| `about/`, `programmes/`, `who-we-support/`, `centres/`, `stories/`, `admissions/`, `faq/`, `get-involved/`, `donate/`, `gallery/`, `contact/`, `privacy-policy/` | One folder per page, each with its own `index.html` (clean URLs such as `/programmes/speech-therapy/`) |
 | `404.html` | "Page not found" page |
 | `assets/css/style.css` | The whole design: colours, type, layout, the gentle scroll fade |
 | `assets/js/main.js` | All interactivity: menu, support finder, filters, carousel, FAQ, videos, maps, form, scroll fade |
@@ -38,7 +38,7 @@ python -m http.server 8090
 - **Colours and fonts:** change the variables at the top of `assets/css/style.css` (`--paper`, `--sand`, `--ink`, `--rust`,
   `--marigold`, `--river`, `--serif`, `--sans`). The whole site follows. Keep body text at least 4.5:1 contrast against its background.
 - **After editing `style.css` or `main.js`:** change the version number after `?v=` in the pages so returning visitors get the
-  new file. Replace `style.css?v=77cf8f` (or `main.js?v=390e67`) in all files with any new value, e.g. `style.css?v=2`.
+  new file. Replace `style.css?v=b62aa0` (or `main.js?v=de71dc`) in all files with any new value, e.g. `style.css?v=2`.
 - **Enquiry form delivery:** right now the form opens the visitor's email app with the message filled in. For direct
   delivery to your inbox, create a free form endpoint (for example Web3Forms or Formspree) and add
   `data-endpoint="https://…your endpoint…"` to the `<form id="enquiry-form" …>` tag in `contact/index.html`.
@@ -75,27 +75,58 @@ The full reasoning is in `DESIGN-DIRECTION.md`. In short:
   a stories **carousel** (arrows or drag), click-to-load Facebook videos and Google Maps, and a full-screen mobile menu
   with a sticky Call / WhatsApp / Enquire bar. All content stays readable without JavaScript.
 
-## Adding your own photos
+## Donations: the pop-up and the donate page
 
-The site currently shows the only real photographs available: the vocational group poster from the Facebook page, and
-the six classroom photos cut from it. Real photos of your classrooms, teachers, therapy rooms and activities (taken with
-parents' written consent) are the biggest improvement still to make. No stock photos are used, and none should be.
+**The pop-up.** A first-time visitor sees a short "Will you support our work?" box 5 seconds after arriving. On
+computers it appears in the middle of the screen; on phones it sits above the bottom bar so the page stays usable.
+It shows once, then stays away for 14 days, and never appears on the donate, contact or privacy pages. To change
+the timing, edit `DAYS = 14` and `setTimeout(openPop, 5000)` in `assets/js/main.js`. To switch it off, delete the
+`<dialog class="donate-pop" …>…</dialog>` block from the pages.
 
-1. Export each photo at least **1200 px wide**, saved as WebP (and JPG as a fallback if you like), into `assets/img/`.
-2. Use the photo block that is already in the pages, and change the file, size, description and caption:
+**The donate page** (`donate/index.html`) has four tabs: UPI, Card / net banking, Bank transfer and Cheque / DD. Every
+detail still shows "Coming soon" or "To be added". The easiest route is to send Claude the details and the page will be
+rebuilt with them. To do it by hand:
 
-```html
-<figure class="photo mounted">
-  <img src="../assets/img/your-photo.webp" alt="Describe what is happening, e.g. A teacher and a learner sorting coins at a table"
-       width="1200" height="800" loading="lazy" decoding="async">
-  <figcaption>A short, honest caption: who, what and where.</figcaption>
-</figure>
-```
+- **UPI:** save the QR code as `assets/img/upi-qr.png` (square, at least 600 × 600 px). Replace
+  `<div class="qr-placeholder" …>…</div>` with
+  `<img src="../assets/img/upi-qr.png" alt="UPI QR code for donations to Samriddhi" width="600" height="600">`, replace
+  `<span class="upi-id is-placeholder">Coming soon</span>` with `<code class="upi-id">your-id@bank</code>` and
+  `<button class="btn btn-ghost btn-sm" type="button" data-copy="your-id@bank">Copy</button>`, and delete
+  `<p class="upi-soon">…</p>`.
+- **Card / net banking:** a website cannot take card payments safely by itself. Sign up with a payment gateway that
+  works with non-profits (Razorpay, PayU, Cashfree or Instamojo), create a "payment page" or "payment link" there, and
+  replace the grey "Coming soon" box with a button to that link. Card details are then typed on the gateway's own
+  secure page, never on this site.
+- **Bank transfer:** replace each `<span class="tba">To be added</span>` with the account name, bank, branch, account
+  number, IFSC code and account type.
+- **Cheque / DD:** replace "To be added" with the name cheques should be made payable to.
 
-3. Write `alt` text that describes the scene, and a caption that says what really happened. Don't name children without
-   their parents' permission.
-4. Good places for photos: the home page first screen (in place of the poster), "How Samriddhi began" on the About page,
-   each centre page (the building and the rooms), and the "Families as partners" part of each programme page.
+Test the UPI QR code with your own phone and check the payee name before you share the page.
+
+## Photos
+
+The site uses 33 photos of Samriddhi's own classrooms, therapy room and outings, kept in `assets/img/photos/`. Each photo
+comes in two sizes (`-480.webp` for phones, `-960.webp` for larger screens), cropped to 3:4, with all hidden data
+(location, camera, date) removed. Where they appear:
+
+| Where | Photos |
+|---|---|
+| Home page, first screen | Water play and colour identification (early intervention) |
+| Each programme page, "Inside…" section | Early intervention (5), special education (6), vocational (6), life skills / ADL (5), OT (3), NIOS & OBE (5) |
+| `gallery/`, the photo gallery | All 33, grouped by programme, plus celebrations and events. Tap a photo to see it larger |
+| About, Get involved, Donate, donation pop-up | The celebration, the dance event, the shape puzzle, the practice shop |
+
+Two of the 36 photos supplied were exact copies of others and one showed a child's name on a worksheet, so those three
+are not used.
+
+**Adding more photos.** Copy them from your phone to the laptop (Google Drive, a USB cable, or WhatsApp to yourself sent as
+a *document* so the quality stays high). Put them in `photos-to-add/` with names that say what each shows (for example
+`ot-swing.jpg`), and ask Claude to add them. Claude will crop, resize and convert them, remove hidden location data,
+write descriptions and captions, and add them to the right page and to the gallery. `photos-to-add/` is never uploaded
+to GitHub. Only use photos you have parents' permission to publish, and avoid photos that show a child's name.
+
+**By hand:** save a 960 × 1280 px WebP in `assets/img/photos/` and copy one of the existing `<figure>` blocks on the
+gallery page, changing the file name, the `alt` text (what is happening in the photo) and the caption.
 
 ## SEO, AEO and GEO (built in)
 

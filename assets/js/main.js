@@ -175,8 +175,8 @@
     var data = JSON.parse($('#finder-data').textContent);
     var out = $('.finder-result', finder), base = root.getAttribute('data-root') || '';
     var byAge = { early: ['early-intervention', 'speech-therapy', 'parent-guidance'], school: ['special-education', 'occupational-therapy'],
-      teen: ['special-education', 'life-skills', 'vocational-training'], adult: ['vocational-training', 'life-skills'] };
-    var byNeed = { speech: ['speech-therapy'], learning: ['special-education'], attention: ['special-education', 'parent-guidance'],
+      teen: ['special-education', 'life-skills', 'vocational-training', 'nios-obe'], adult: ['vocational-training', 'life-skills'] };
+    var byNeed = { speech: ['speech-therapy'], learning: ['special-education', 'nios-obe'], attention: ['special-education', 'parent-guidance'],
       motor: ['occupational-therapy'], daily: ['life-skills', 'occupational-therapy'], social: ['special-education', 'speech-therapy'],
       work: ['vocational-training'], unsure: ['parent-guidance'] };
     var link = function (slug) {
@@ -219,6 +219,120 @@
     var t = $('.toast') || d.body.appendChild(Object.assign(d.createElement('div'), { className: 'toast', role: 'status' }));
     t.textContent = msg; t.classList.add('show');
     clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 4200);
+  }
+
+  /* ---------- Copy buttons (UPI ID) ---------- */
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-copy');
+      var done = function () { toast('Copied: ' + v); };
+      if (navigator.clipboard && w.isSecureContext) navigator.clipboard.writeText(v).then(done, function () { w.prompt('Copy this UPI ID:', v); });
+      else w.prompt('Copy this UPI ID:', v);
+    });
+  });
+
+  /* ---------- Tabs (ways to donate) ---------- */
+  $$('[data-tabs]').forEach(function (box) {
+    var tabs = $$('[role=tab]', box);
+    var select = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab, panel = d.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+      });
+    });
+    var fromHash = function () {
+      var t = location.hash && $('[role=tab][aria-controls="' + location.hash.slice(1) + '"]', box);
+      if (t) { select(t); box.scrollIntoView({ block: 'start' }); return true; }
+    };
+    if (!fromHash()) select(tabs[0]);
+    w.addEventListener('hashchange', fromHash);
+  });
+
+  /* ---------- Donation pop-up: shown once, a few seconds after a new visitor arrives ---------- */
+  var pop = d.getElementById('donate-pop');
+  if (pop && typeof pop.showModal === 'function') {
+    var KEY = 'samriddhi-donate-pop', DAYS = 14, last = 0;
+    var remember = function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (err) { /* storage blocked */ } };
+    try { last = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (err) { last = -1; }
+    var path = location.pathname;
+    var skip = /\/(donate|contact|privacy-policy)\/(index\.html)?$/.test(path) || /404\.html$/.test(path);
+    if (/\/donate\/(index\.html)?$/.test(path)) remember();
+    if (!skip && last >= 0 && Date.now() - last > DAYS * 864e5) {
+      var wide = w.matchMedia('(min-width: 900px)');
+      var openPop = function () {
+        if (pop.open) return;
+        var a = d.activeElement;
+        if (root.classList.contains('nav-open') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return setTimeout(openPop, 4000);
+        remember();
+        if (wide.matches) pop.showModal(); else pop.show();
+        root.classList.add('pop-open');
+      };
+      setTimeout(openPop, 5000);
+    }
+    pop.addEventListener('close', function () { root.classList.remove('pop-open'); });
+    $$('[data-pop-close]', pop).forEach(function (b) { b.addEventListener('click', function () { pop.close(); }); });
+    pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.open) pop.close(); });
+  }
+
+  /* ---------- Photo viewer: opens gallery photos large, with previous / next ---------- */
+  var shots = $$('[data-lightbox]');
+  if (shots.length && typeof d.createElement('dialog').showModal === 'function') {
+    var svg = function (p) { return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+    var arrow = svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
+    var lb = d.createElement('dialog');
+    lb.className = 'lightbox';
+    lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML = '<div class="lb-stage"><p class="lb-count" aria-live="polite"></p><img alt=""><p class="lb-cap"></p>' +
+      '<button class="lb-btn lb-prev" type="button" aria-label="Previous photo">' + arrow + '</button>' +
+      '<button class="lb-btn lb-next" type="button" aria-label="Next photo">' + arrow + '</button>' +
+      '<button class="lb-btn lb-close" type="button" aria-label="Close">' + svg('<path d="M18 6 6 18M6 6l12 12"/>') + '</button></div>';
+    d.body.appendChild(lb);
+    var lbImg = $('img', lb), lbCap = $('.lb-cap', lb), lbCount = $('.lb-count', lb), at = 0, opener = null;
+    var showShot = function (i) {
+      at = (i + shots.length) % shots.length;
+      var a = shots[at], img = $('img', a), cap = a.parentNode.querySelector('figcaption');
+      lbImg.src = a.getAttribute('href');
+      lbImg.alt = img ? img.alt : '';
+      lbCap.textContent = cap ? cap.textContent : '';
+      lbCount.textContent = (at + 1) + ' of ' + shots.length;
+    };
+    shots.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        opener = a;
+        showShot(i);
+        lb.showModal();
+      });
+    });
+    $('.lb-prev', lb).addEventListener('click', function () { showShot(at - 1); });
+    $('.lb-next', lb).addEventListener('click', function () { showShot(at + 1); });
+    $('.lb-close', lb).addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); showShot(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showShot(at - 1); }
+    });
+    var touchX = null;
+    lb.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) showShot(at + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+    lb.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
   /* ---------- Enquiry form ---------- */

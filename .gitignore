@@ -8,3 +8,6 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Original photos waiting to be added (may contain location data): kept private
+photos-to-add/

@@ -34,7 +34,7 @@ Please confirm or correct the items below. Everything is edited directly in the 
 
 1. **Your own domain** (e.g. samriddhifoundation.org): replace `https://samriddhi-learning.bolt.host` in all files, then deploy.
 2. **YouTube channel**: add it next to the Facebook and Instagram links (top bar, footer, social tiles) and to the `sameAs` list in the JSON-LD.
-3. **Real photos** of your centres, classrooms, teachers and activities (with parents’ written consent). Right now the site uses the one activity poster from the current site, and the six small classroom photos cut from it. The redesign leaves room for photos throughout. Photos of real learners and staff are the single biggest trust upgrade. See "Adding your own photos" in `README.md`.
+3. **More real photos** of your centres (the buildings, the rooms), teachers and therapists. 33 activity photos are now on the site; photos of the Lucknow and Noida centres themselves would help the centre pages. See "Photos" in `README.md`.
 4. **Google Business Profile** for both centres, with exactly the same name, address and phone as on the site. This is the most important step for “special school near me” searches.
 5. **Google Search Console + Bing Webmaster Tools**: verify the domain and submit `/sitemap.xml`.
 6. **Enquiry form delivery**: add a `data-endpoint` from a free form service (Web3Forms or Formspree) to the form in `contact/index.html` (see README).
@@ -54,3 +54,41 @@ Please confirm or correct the items below. Everything is edited directly in the 
   you are happy with the word "differently" (it echoes your own line "Learning differently. Living fully.").
 - The home page facts strip says: since 2005, two centres, 8 programmes, led by Dr. Swati Suri Katiyal. All are taken
   from the existing content. No numbers, testimonials or stories were added.
+
+## 5. New in this update (please confirm)
+
+**Donate page (`/donate/`) and the donation pop-up**
+- Send the real **UPI ID** and **QR code image**. Until then the page shows "Coming soon" and asks donors to call or WhatsApp.
+- **Card / net banking:** do you have (or want) a payment gateway account (Razorpay, PayU, Cashfree, Instamojo)? Send
+  the payment page link. Gateways usually ask for the trust or society registration, PAN and a bank account in the
+  organisation's name.
+- **Bank transfer:** account name, bank, branch, account number, IFSC code and account type.
+- **Cheques:** the exact name cheques and demand drafts should be made payable to. The page tells donors to post them
+  to the Aliganj, Lucknow head office: confirm that address is right for cheques.
+- **The pop-up** says donations help pay for learning materials, therapy resources and vocational activities. Change
+  this if your funds are used differently. It appears once per visitor, then not again for 14 days.
+- Does Samriddhi have **80G and 12A** registration? If yes, share the numbers and we will add a tax-benefit note and an FAQ.
+- Do you send **receipts** to donors? If yes, the page can say so. It does not promise receipts today.
+- Remove any payment method you do not want to offer.
+
+**Programmes**
+- New page: **NIOS & OBE Open Schooling** (`/programmes/nios-obe/`). Please confirm:
+  - Which levels you support (OBE Levels A, B, C; NIOS Secondary Class 10; Senior Secondary Class 12).
+  - Whether Samriddhi is an NIOS **Accredited Institution (study centre)**. The page does not claim this.
+  - Whether you help families with NIOS registration and forms, and at which centre(s).
+- Renamed for clarity: "Life Skills & Daily Living (ADL)" and "Occupational Therapy (OT)".
+- Your six main services now come first in menus and lists: Early Intervention, Special Education, Vocational
+  Readiness, ADL, OT, NIOS/OBE. Speech therapy, assessment and parent guidance are kept after them. Tell us if any of
+  these three should be removed.
+- NIOS facts used on the page (levels, exam support for learners with disabilities) come from NIOS's own published
+  documents. NIOS rules change each session, so the page tells families to check the current prospectus.
+
+**Photos (please check)**
+- Please confirm you have **parents' permission** to publish every photo of a child or young adult now on the site,
+  including on the new photo gallery page (`/gallery/`). If a family says no, tell us which photo and it will be removed.
+- Captions only describe what the photo shows (for example "Ironing." or "Bear walks on the mat in the therapy room.").
+  They do not name anyone or say which centre a photo was taken at. Tell us if you would like either added.
+- Not used: `NIOS3.jpeg` (a copy of `NIOS2.jpeg`), the 1.48.19 PM WhatsApp photo (a copy of `NIOS4.jpeg`), and
+  `SPEACIAL 9.jpeg` (a child's first name is readable on the worksheet).
+- The home page's first screen now shows a classroom photo instead of the Facebook poster. The poster is still on the
+  vocational programme page.
