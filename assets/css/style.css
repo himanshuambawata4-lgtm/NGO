@@ -335,8 +335,7 @@ a[href^="tel:"]{white-space:nowrap}
 .hero-photo{max-width:400px;justify-self:center;width:100%}
 @media (min-width:960px){.hero-photo{justify-self:end}}
 .hero-facts{list-style:none;margin:clamp(40px,6vw,72px) auto 0;padding:24px 0 clamp(36px,5vw,56px);display:grid;gap:20px 32px;border-top:1px solid var(--line-2)}
-@media (min-width:700px){.hero-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.hero-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:700px){.hero-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hero-facts li{margin:0;font-size:.98rem;line-height:1.5;color:var(--text)}
 .hero-facts b{display:block;font:600 1.05rem/1.3 var(--serif);color:var(--ink);margin-bottom:4px}
 .hero-facts a{color:var(--text)}
