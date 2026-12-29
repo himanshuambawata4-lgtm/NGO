@@ -21,7 +21,7 @@ Please confirm or correct the items below. Everything is edited directly in the 
 |---|---|---|
 | **Speech & communication therapy** is offered | `programmes/speech-therapy/`, menus, home, support finder | A public review of the centre mentions speech therapy. If not offered, delete the folder, remove its links from the menu/footer (Replace in files), its `<url>` from `sitemap.xml`, its line from `llms.txt`, and its entry in the support finder data (`<script id="finder-data">` on the home, programmes and who-we-support pages, plus `byAge`/`byNeed` in `assets/js/main.js`). Update “8 programmes” on the home page. |
 | **Occupational therapy** is offered | `programmes/occupational-therapy/` | Same as above. |
-| **Conditions supported**: autism, ADHD, learning disabilities, intellectual disability / Down syndrome, developmental delay | `who-we-support/…`, typewriter line on the home page | Taken from a public profile of the founder and the DSE (MR) qualification. Remove any you do not support (folder, menu links, sitemap), and edit the `data-typed="…"` word list in `index.html`. |
+| **Conditions supported**: autism, ADHD, learning disabilities, intellectual disability / Down syndrome, developmental delay | Centre pages, service pages, FAQs, search descriptions | Taken from a public profile of the founder and the DSE (MR) qualification. Remove any you do not support from the text. |
 | **WhatsApp** on 94150 93739 | Top bar, mobile bar, contact, social tiles | If this number is not on WhatsApp, remove the `wa.me` links (search for `wa.me`). |
 | **Languages: English & Hindi** | About page, structured data | Edit the text on `about/index.html` and `availableLanguage` in the JSON-LD blocks. |
 | **Non-profit / NGO** status | Many pages | A public CSR directory lists Samriddhi as a registered society. Consider adding your registration number, and 12A/80G status if you have it, to the About and Get involved pages: donors look for this. |
@@ -66,7 +66,7 @@ Please confirm or correct the items below. Everything is edited directly in the 
 - **Cheques:** the exact name cheques and demand drafts should be made payable to. The page tells donors to post them
   to the Aliganj, Lucknow head office: confirm that address is right for cheques.
 - **The pop-up** says donations help pay for learning materials, therapy resources and vocational activities. Change
-  this if your funds are used differently. It appears 5 seconds after every page load and reload (except on the donate, contact and privacy pages).
+  this if your funds are used differently. It appears 5 seconds after the home page is opened or reloaded, and on no other page.
 - Does Samriddhi have **80G and 12A** registration? If yes, share the numbers and we will add a tax-benefit note and an FAQ.
 - Do you send **receipts** to donors? If yes, the page can say so. It does not promise receipts today.
 - Remove any payment method you do not want to offer.
@@ -92,3 +92,21 @@ Please confirm or correct the items below. Everything is edited directly in the 
   `SPEACIAL 9.jpeg` (a child's first name is readable on the worksheet).
 - The home page's first screen now shows a classroom photo instead of the Facebook poster. The poster is still on the
   vocational programme page.
+
+**Services page (`/programmes/`), rebuilt to follow the layout of umangindia.org/services**
+- The layout follows that page; the words, photos and facts are Samriddhi's own. As asked, there is no "Future Change
+  Agents" section and no speech therapy on this page. The separate speech therapy page and its menu link are unchanged.
+- **Not included, because we do not know if Samriddhi offers them:** physiotherapy, sports camps or competitions, a
+  production unit that sells products, job placement, distance learning for families outside the city, work with
+  mainstream schools, and teacher training. If you do any of these, send the details and we will add them.
+- **Music, dance and celebrations** uses the two event photos we have. Names of yearly events, festivals, outings or
+  workshops, and more photos, would make this section stronger.
+- The menu, footer, breadcrumbs, headings and links now say "Services" instead of "Programmes". The page addresses still
+  use `/programmes/`, so links already shared or indexed keep working.
+
+**"Who we support" removed**
+- The overview page and the five condition pages (autism, ADHD, learning disabilities, intellectual disability and
+  developmental delay) are deleted, along with the menu item, footer list, home page section, the lists on the centre and
+  service pages, and their entries in the sitemap and AI text files.
+- Ordinary sentences that mention these conditions are still there, because they describe who Samriddhi works with.
+- The pages can be brought back from the Git history (commit `22b6e5b`).

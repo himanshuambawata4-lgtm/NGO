@@ -190,7 +190,7 @@
       var score = {};
       (byAge[age] || []).forEach(function (s, i) { score[s] = (score[s] || 0) + 2 - i * 0.2; });
       needs.forEach(function (n) { (byNeed[n] || []).forEach(function (s, i) { score[s] = (score[s] || 0) + 3 - i; }); });
-      var list = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; }).filter(function (s) { return s !== 'assessment-and-iep'; }).slice(0, 3);
+      var list = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; }).filter(function (s) { return data[s] && s !== 'assessment-and-iep'; }).slice(0, 3);
       list.unshift('assessment-and-iep');
       out.innerHTML = list.map(function (slug, i) {
         var p = data[slug];
@@ -258,23 +258,19 @@
     w.addEventListener('hashchange', fromHash);
   });
 
-  /* ---------- Donation pop-up: shown a few seconds after every page load and reload ---------- */
+  /* ---------- Donation pop-up: home page only (the only page with #donate-pop), on every open and reload ---------- */
   var pop = d.getElementById('donate-pop');
   if (pop && typeof pop.showModal === 'function') {
     var DELAY = 5000;   // milliseconds after the page loads
-    var path = location.pathname;
-    var skip = /\/(donate|contact|privacy-policy)\/(index\.html)?$/.test(path) || /404\.html$/.test(path);
-    if (!skip) {
-      var wide = w.matchMedia('(min-width: 900px)');
-      var openPop = function () {
-        if (pop.open) return;
-        var a = d.activeElement;
-        if (root.classList.contains('nav-open') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return setTimeout(openPop, 4000);
-        if (wide.matches) pop.showModal(); else pop.show();
-        root.classList.add('pop-open');
-      };
-      setTimeout(openPop, DELAY);
-    }
+    var wide = w.matchMedia('(min-width: 900px)');
+    var openPop = function () {
+      if (pop.open) return;
+      var a = d.activeElement;
+      if (root.classList.contains('nav-open') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return setTimeout(openPop, 4000);
+      if (wide.matches) pop.showModal(); else pop.show();
+      root.classList.add('pop-open');
+    };
+    setTimeout(openPop, DELAY);
     pop.addEventListener('close', function () { root.classList.remove('pop-open'); });
     $$('[data-pop-close]', pop).forEach(function (b) { b.addEventListener('click', function () { pop.close(); }); });
     pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });

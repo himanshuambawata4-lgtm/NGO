@@ -1,6 +1,6 @@
 # Samriddhi – A Learning Foundation: website
 
-A fast, carefully art-directed website (34 pages + 404) for Samriddhi, built from the content of
+A fast, carefully art-directed website (28 pages + 404) for Samriddhi, built from the content of
 https://samriddhi-learning.bolt.host/. It is written in plain **HTML, CSS and JavaScript**: no
 frameworks, no build step, no Python and no Node. Edit the files and upload the folder.
 
@@ -9,7 +9,7 @@ frameworks, no build step, no Python and no Node. Edit the files and upload the 
 | Path | What it is |
 |---|---|
 | `index.html` | Home page |
-| `about/`, `programmes/`, `who-we-support/`, `centres/`, `stories/`, `admissions/`, `faq/`, `get-involved/`, `donate/`, `gallery/`, `contact/`, `privacy-policy/` | One folder per page, each with its own `index.html` (clean URLs such as `/programmes/speech-therapy/`) |
+| `about/`, `programmes/`, `centres/`, `stories/`, `admissions/`, `faq/`, `get-involved/`, `donate/`, `gallery/`, `contact/`, `privacy-policy/` | One folder per page, each with its own `index.html` (clean URLs such as `/programmes/speech-therapy/`) |
 | `404.html` | "Page not found" page |
 | `assets/css/style.css` | The whole design: colours, type, layout, the gentle scroll fade |
 | `assets/js/main.js` | All interactivity: menu, support finder, filters, carousel, FAQ, videos, maps, form, scroll fade |
@@ -38,7 +38,7 @@ python -m http.server 8090
 - **Colours and fonts:** change the variables at the top of `assets/css/style.css` (`--paper`, `--sand`, `--ink`, `--rust`,
   `--marigold`, `--river`, `--serif`, `--sans`). The whole site follows. Keep body text at least 4.5:1 contrast against its background.
 - **After editing `style.css` or `main.js`:** change the version number after `?v=` in the pages so returning visitors get the
-  new file. Replace `style.css?v=b62aa0` (or `main.js?v=fb1cb7`) in all files with any new value, e.g. `style.css?v=2`.
+  new file. Replace `style.css?v=7348f4` (or `main.js?v=c37a05`) in all files with any new value, e.g. `style.css?v=2`.
 - **Enquiry form delivery:** right now the form opens the visitor's email app with the message filled in. For direct
   delivery to your inbox, create a free form endpoint (for example Web3Forms or Formspree) and add
   `data-endpoint="https://…your endpoint…"` to the `<form id="enquiry-form" …>` tag in `contact/index.html`.
@@ -77,11 +77,12 @@ The full reasoning is in `DESIGN-DIRECTION.md`. In short:
 
 ## Donations: the pop-up and the donate page
 
-**The pop-up.** Visitors see a short "Will you support our work?" box 5 seconds after any page loads or is reloaded.
+**The pop-up.** Visitors see a short "Will you support our work?" box 5 seconds after the **home page** is opened or
+reloaded. It does not appear on any other page.
 On computers it appears in the middle of the screen; on phones it sits above the bottom bar so the page stays usable.
-It never appears on the donate, contact or privacy pages. To change the delay, edit `DELAY = 5000` (milliseconds) in
+To change the delay, edit `DELAY = 5000` (milliseconds) in
 `assets/js/main.js`. To switch it off, delete the
-`<dialog class="donate-pop" …>…</dialog>` block from the pages.
+`<dialog class="donate-pop" …>…</dialog>` block from `index.html`.
 
 **The donate page** (`donate/index.html`) has four tabs: UPI, Card / net banking, Bank transfer and Cheque / DD. Every
 detail still shows "Coming soon" or "To be added". The easiest route is to send Claude the details and the page will be
@@ -113,6 +114,7 @@ comes in two sizes (`-480.webp` for phones, `-960.webp` for larger screens), cro
 |---|---|
 | Home page, first screen | Water play and colour identification (early intervention) |
 | Each programme page, "Inside…" section | Early intervention (5), special education (6), vocational (6), life skills / ADL (5), OT (3), NIOS & OBE (5) |
+| `programmes/`, the services page | 21 photos: six in the banner, four for education, two for music and celebrations, three for OT, and a slider of six for vocational training |
 | `gallery/`, the photo gallery | All 33, grouped by programme, plus celebrations and events. Tap a photo to see it larger |
 | About, Get involved, Donate, donation pop-up | The celebration, the dance event, the shape puzzle, the practice shop |
 
@@ -132,7 +134,7 @@ gallery page, changing the file name, the `alt` text (what is happening in the p
 
 - Unique `<title>` (≤65 characters) and meta description (110–165) on every page; one `<h1>` per page; clean heading order.
 - Canonical URLs, `hreflang="en-IN"`, Open Graph and Twitter cards with a 1200×630 share image.
-- Breadcrumbs and dense internal links (menus, related programmes, related conditions, footer).
+- Breadcrumbs and dense internal links (menus, related services, footer).
 - Structured data (JSON-LD) on every page: `NGO` + `EducationalOrganization`, founder `Person` with credentials,
   `Service` per programme, `LocalBusiness` per centre, `FAQPage`, `BreadcrumbList`, `BlogPosting`, Wikipedia entity links.
 - Quick-answer boxes, question-style headings and FAQs on 25+ pages for featured snippets and voice (`speakable`).
