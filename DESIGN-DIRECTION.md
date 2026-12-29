@@ -10,7 +10,7 @@
 
 ## Part 2: Direction. "A well-made prospectus from a Lucknow school"
 
-The site should feel like the printed prospectus or annual report of a long-standing, respected Indian school. It should be warm, plainly written, carefully typeset, and about people. It should feel made by a team that has done this work every day since 2005.
+The site should feel like the printed prospectus or annual report of a long-standing, respected Indian school. It should be warm, plainly written, carefully typeset, and about people. It should feel made by a team that has done this work every day since 2016.
 
 ### Identity and colour: taken from the logo, not invented
 
@@ -45,7 +45,7 @@ The only genuine photographs available are the six photographs of learners in th
 
 ### Words
 
-- Headings say what a section is about ("Twenty years of everyday work with children and families", "How admission works", "Visit us in Lucknow or Noida").
+- Headings say what a section is about ("Everyday work with children and families since 2016", "How admission works", "Visit us in Lucknow or Noida").
 - The original taglines are kept, each used once where it reads naturally: the photo caption, the founder section, the footer. The eight repeated quote boxes are gone.
 - No new claims, numbers, testimonials or stories were added.
 
@@ -61,7 +61,7 @@ Within the first screen a visitor should know:
 
 - **Who Samriddhi is:** a non-profit special education and therapy foundation.
 - **Who it serves:** children and young adults with autism, ADHD, learning disabilities, intellectual disability and developmental delay, and their families.
-- **Where it is:** Lucknow (Aliganj) and Noida (Sector 105), since 2005.
+- **Where it is:** Lucknow (Aliganj) and Noida (Sector 105), since 2016.
 - **How to get in touch:** both phone numbers, WhatsApp and "Book a visit".
 
 ### Preserved

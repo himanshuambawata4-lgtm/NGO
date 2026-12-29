@@ -404,6 +404,11 @@ a[href^="tel:"]{white-space:nowrap}
 .founder-role{color:var(--rust);font-weight:700;margin-bottom:18px}
 .founder-text>p{max-width:60ch}
 .founder-more{margin:22px 0 0}
+.founder-photo{max-width:340px;margin:0}
+.founder-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.founder-text .quote{margin-top:34px}
+@media (min-width:900px){.founder-card.with-photo{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+@media (min-width:980px){.ph-grid.has-photo{align-items:center}.ph-grid.has-photo .founder-photo{justify-self:end}}
 .cred-list{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:.94rem;color:var(--muted)}
 .cred-list li{margin:0}
 .cred-list li+li::before{content:"·";margin:0 10px;color:var(--marigold);font-weight:700}

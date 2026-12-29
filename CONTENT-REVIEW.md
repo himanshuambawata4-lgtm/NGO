@@ -8,8 +8,8 @@ Please confirm or correct the items below. Everything is edited directly in the 
 ## 1. Facts taken from the current site (already correct)
 
 - Name, logos (English and Samriddhi Shala), taglines and all original wording
-- Since 2005 / 20+ years; centres in Lucknow and Noida
-- Dr. Swati Suri Katiyal, Secretary cum Centre Head and founder; qualifications: Ph.D., M.A. Edu., M.A. Child Care & Education, B.Ed., M.A. Psychology, DSE (MR), MBA (Education)
+- Since 2016 (corrected from 2005 by the founder); centres in Lucknow and Noida
+- Dr. Swati Suri Katiyal, Secretary cum Centre Head and founder; qualifications: Ph.D., M.A. Edu., M.A. Child Care & Education, B.Ed., M.A. Psychology, DSE (IDD), MBA (Education)
 - Phones 94150 93739, 09307230848, landline 0522-4245447; email calltosamriddhi@gmail.com
 - Head office: C-87, Sector B, Aliganj, near Aliganj Police Station, Lucknow 226024. Branch: C-48, Sector 105, Noida 201301
 - Programmes: early intervention, special education, vocational readiness (scissor skills, beads in clay, tape removal, stickers, pasta threading)
@@ -21,7 +21,7 @@ Please confirm or correct the items below. Everything is edited directly in the 
 |---|---|---|
 | **Speech & communication therapy** is offered | `programmes/speech-therapy/`, menus, home, support finder | A public review of the centre mentions speech therapy. If not offered, delete the folder, remove its links from the menu/footer (Replace in files), its `<url>` from `sitemap.xml`, its line from `llms.txt`, and its entry in the support finder data (`<script id="finder-data">` on the home, programmes and who-we-support pages, plus `byAge`/`byNeed` in `assets/js/main.js`). Update “8 programmes” on the home page. |
 | **Occupational therapy** is offered | `programmes/occupational-therapy/` | Same as above. |
-| **Conditions supported**: autism, ADHD, learning disabilities, intellectual disability / Down syndrome, developmental delay | Centre pages, service pages, FAQs, search descriptions | Taken from a public profile of the founder and the DSE (MR) qualification. Remove any you do not support from the text. |
+| **Conditions supported**: autism, ADHD, learning disabilities, intellectual disability / Down syndrome, developmental delay | Centre pages, service pages, FAQs, search descriptions | Taken from a public profile of the founder and the DSE (IDD) qualification. Remove any you do not support from the text. |
 | **WhatsApp** on 94150 93739 | Top bar, mobile bar, contact, social tiles | If this number is not on WhatsApp, remove the `wa.me` links (search for `wa.me`). |
 | **Languages: English & Hindi** | About page, structured data | Edit the text on `about/index.html` and `availableLanguage` in the JSON-LD blocks. |
 | **Non-profit / NGO** status | Many pages | A public CSR directory lists Samriddhi as a registered society. Consider adding your registration number, and 12A/80G status if you have it, to the About and Get involved pages: donors look for this. |
@@ -52,7 +52,7 @@ Please confirm or correct the items below. Everything is edited directly in the 
 - The quote boxes that repeated these lines on all eight programme pages were removed.
 - The home page now opens with: "Special education and therapy for children who learn differently." Please confirm that
   you are happy with the word "differently" (it echoes your own line "Learning differently. Living fully.").
-- The home page facts strip says: since 2005, two centres, 8 programmes, led by Dr. Swati Suri Katiyal. All are taken
+- The home page facts strip says: since 2016, two centres, 8 programmes, led by Dr. Swati Suri Katiyal. All are taken
   from the existing content. No numbers, testimonials or stories were added.
 
 ## 5. New in this update (please confirm)
