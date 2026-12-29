@@ -674,9 +674,8 @@ tbody th,tbody th a{font-family:var(--serif);font-weight:600;color:var(--ink)}
 
 /* ---------- donate: UPI panel ---------- */
 .give-panel{display:grid;gap:24px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);margin-top:20px}
-@media (min-width:560px){.give-panel{grid-template-columns:200px minmax(0,1fr)}}
-.give-qr img,.qr-placeholder{width:100%;max-width:220px;aspect-ratio:1;border-radius:6px}
-.qr-placeholder{display:grid;place-items:center;text-align:center;border:2px dashed var(--line-2);background:var(--paper);color:var(--muted);font:600 1rem/1.35 var(--serif)}
+@media (min-width:640px){.give-panel{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:32px}}
+.give-qr img{display:block;width:100%;max-width:320px;height:auto;margin-inline:auto}
 .upi-label{font:700 .8rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .upi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .upi-id{font:500 clamp(1.25rem,2.2vw,1.5rem)/1.3 var(--serif);color:var(--ink);background:none;overflow-wrap:anywhere}
@@ -700,6 +699,7 @@ tbody th,tbody th a{font-family:var(--serif);font-weight:600;color:var(--ink)}
 .js [data-tabs] .tab-panel{margin-bottom:0}
 .tab-panel:focus-visible{outline-offset:8px}
 .tab-panel h3{font-size:1.35rem;margin-bottom:8px}
+.tab-panel{scroll-margin-top:190px}
 .tab-panel .facts{margin:16px 0}
 .tba{color:var(--muted);font-style:italic}
 .copy-mini{margin-left:8px;border:1px solid var(--line-2);background:transparent;border-radius:6px;padding:2px 8px;font:700 .8rem var(--sans);color:var(--ink);cursor:pointer}

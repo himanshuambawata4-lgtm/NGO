@@ -221,13 +221,13 @@
     clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 4200);
   }
 
-  /* ---------- Copy buttons (UPI ID) ---------- */
+  /* ---------- Copy buttons (bank details) ---------- */
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-copy');
       var done = function () { toast('Copied: ' + v); };
-      if (navigator.clipboard && w.isSecureContext) navigator.clipboard.writeText(v).then(done, function () { w.prompt('Copy this UPI ID:', v); });
-      else w.prompt('Copy this UPI ID:', v);
+      if (navigator.clipboard && w.isSecureContext) navigator.clipboard.writeText(v).then(done, function () { w.prompt('Copy this:', v); });
+      else w.prompt('Copy this:', v);
     });
   });
 

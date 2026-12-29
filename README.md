@@ -38,7 +38,7 @@ python -m http.server 8090
 - **Colours and fonts:** change the variables at the top of `assets/css/style.css` (`--paper`, `--sand`, `--ink`, `--rust`,
   `--marigold`, `--river`, `--serif`, `--sans`). The whole site follows. Keep body text at least 4.5:1 contrast against its background.
 - **After editing `style.css` or `main.js`:** change the version number after `?v=` in the pages so returning visitors get the
-  new file. Replace `style.css?v=503faa` (or `main.js?v=c37a05`) in all files with any new value, e.g. `style.css?v=2`.
+  new file. Replace `style.css?v=88de26` (or `main.js?v=aef301`) in all files with any new value, e.g. `style.css?v=2`.
 - **Enquiry form delivery:** right now the form opens the visitor's email app with the message filled in. For direct
   delivery to your inbox, create a free form endpoint (for example Web3Forms or Formspree) and add
   `data-endpoint="https://…your endpoint…"` to the `<form id="enquiry-form" …>` tag in `contact/index.html`.
@@ -84,23 +84,17 @@ To change the delay, edit `DELAY = 5000` (milliseconds) in
 `assets/js/main.js`. To switch it off, delete the
 `<dialog class="donate-pop" …>…</dialog>` block from `index.html`.
 
-**The donate page** (`donate/index.html`) has four tabs: UPI, Card / net banking, Bank transfer and Cheque / DD. Every
-detail still shows "Coming soon" or "To be added". The easiest route is to send Claude the details and the page will be
-rebuilt with them. To do it by hand:
+**The donate page** (`donate/index.html`) has four tabs: UPI, Card / net banking, Bank transfer and Cheque / DD. UPI, bank
+transfer and cheque are filled in. Card / net banking still shows "Coming soon".
 
-- **UPI:** save the QR code as `assets/img/upi-qr.png` (square, at least 600 × 600 px). Replace
-  `<div class="qr-placeholder" …>…</div>` with
-  `<img src="../assets/img/upi-qr.png" alt="UPI QR code for donations to Samriddhi" width="600" height="600">`, replace
-  `<span class="upi-id is-placeholder">Coming soon</span>` with `<code class="upi-id">your-id@bank</code>` and
-  `<button class="btn btn-ghost btn-sm" type="button" data-copy="your-id@bank">Copy</button>`, and delete
-  `<p class="upi-soon">…</p>`.
+- **UPI:** the QR code is `assets/img/upi-qr.png`. To change it, replace that file with a square image of at least
+  600 × 600 px, then scan it with your own phone to check the payee name.
 - **Card / net banking:** a website cannot take card payments safely by itself. Sign up with a payment gateway that
   works with non-profits (Razorpay, PayU, Cashfree or Instamojo), create a "payment page" or "payment link" there, and
   replace the grey "Coming soon" box with a button to that link. Card details are then typed on the gateway's own
   secure page, never on this site.
-- **Bank transfer:** replace each `<span class="tba">To be added</span>` with the account name, bank, branch, account
-  number, IFSC code and account type.
-- **Cheque / DD:** replace "To be added" with the name cheques should be made payable to.
+- **Bank transfer and cheque:** the details are in the `bank` and `cheque` panels. If the account number or IFSC code changes,
+  change it in the text **and** in the `data-copy="…"` of the Copy button beside it.
 
 Test the UPI QR code with your own phone and check the payee name before you share the page.
 

@@ -173,7 +173,7 @@ Donate Other ways to help
 - 
 
 ### UPI
-Scan the QR code or use our UPI ID in any UPI app. 
+Scan our QR code in any UPI app. 
 - 
 
 ### Card or net banking
@@ -2659,40 +2659,23 @@ UPICard / net bankingBank transferCheque / DD
 
 ### Give by UPI
 Use any UPI app, such as Google Pay, PhonePe, Paytm or BHIM.
-QR codecoming soon 
-
-UPI ID
-Coming soon 
-Our UPI details will be added here shortly. Until then, please call or WhatsApp +91 94150 93739 and we will tell you how to give.
-Before you pay, check that the payee name shown in your UPI app is ours. If anything looks different, call us first.
+Open your UPI app, scan the QR code on the donate page and enter the amount you would like to give. The payee is Samriddhi A Learning Foundation.
 
 ### Debit card, credit card or net banking
 Card and net banking
 Coming soon
 Online payment by debit card, credit card and net banking will be added here shortly. Card details are always entered on the payment provider’s secure page, never on this website.
-Until then, please call or WhatsApp +91 94150 93739 and we will tell you how to give.
+Until then, please give by bank transfer, or call or WhatsApp +91 94150 93739.
 
 ### Bank transfer (NEFT, RTGS, IMPS)
 Transfer directly to our bank account by NEFT, RTGS or IMPS from your bank’s app or branch.
 
-Account name To be added 
-
-Bank To be added 
-
-Branch To be added 
-
-Account number To be added 
-
-IFSC code To be added 
-
-Account type To be added 
-
-Our bank details will be added here shortly. Until then, call +91 94150 93739 or email calltosamriddhi@gmail.com.
+The current account name, number and IFSC code are on the donate page: https://samriddhi-learning.bolt.host/donate/#bank
 
 ### Cheque or demand draft
 You can also give by cheque or demand draft.
 
-Make it payable to To be added 
+Make it payable to Samriddhi A Learning Foundation 
 
 Send it to Samriddhi – A Learning Foundation, C-87, Sector B, Aliganj, Near Aliganj Police Station, Lucknow, Uttar Pradesh – 226024
 
@@ -2731,7 +2714,7 @@ A: Choose UPI, debit or credit card, net banking, bank transfer or cheque on thi
 
 Frequently asked questions:
 Q: How can I donate to Samriddhi?
-A: You can give by UPI (scan the QR code or use our UPI ID), by debit card, credit card or net banking, by bank transfer (NEFT, RTGS or IMPS), or by cheque or demand draft. The details for each are on this page.
+A: You can give by UPI (scan our QR code), by debit card, credit card or net banking, by bank transfer (NEFT, RTGS or IMPS), or by cheque or demand draft. The details for each are on this page.
 Q: What should I do after donating?
 A: Send us your name and the transaction or cheque details on WhatsApp (+91 94150 93739) or by email to calltosamriddhi@gmail.com, so we can thank you and keep a record.
 Q: What does my donation support?

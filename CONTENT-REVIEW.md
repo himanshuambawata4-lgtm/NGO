@@ -58,12 +58,14 @@ Please confirm or correct the items below. Everything is edited directly in the 
 ## 5. New in this update (please confirm)
 
 **Donate page (`/donate/`) and the donation pop-up**
-- Send the real **UPI ID** and **QR code image**. Until then the page shows "Coming soon" and asks donors to call or WhatsApp.
+- **UPI:** the QR code comes from Samriddhi's fee poster and pays the Axis Bank account at Aliganj Sector K. Make one small test
+  payment, and confirm that donations may go to the same account as fees.
 - **Card / net banking:** do you have (or want) a payment gateway account (Razorpay, PayU, Cashfree, Instamojo)? Send
   the payment page link. Gateways usually ask for the trust or society registration, PAN and a bank account in the
   organisation's name.
-- **Bank transfer:** account name, bank, branch, account number, IFSC code and account type.
-- **Cheques:** the exact name cheques and demand drafts should be made payable to. The page tells donors to post them
+- **Bank transfer:** shows the Bank of Baroda account at BN Road, Lucknow, so UPI and bank transfer reach two different accounts.
+  Confirm this is what you want. The account type (savings or current) is not shown because it was not given.
+- **Cheques** are payable to "Samriddhi A Learning Foundation", the name on the bank account. The page tells donors to post them
   to the Aliganj, Lucknow head office: confirm that address is right for cheques.
 - **The pop-up** says donations help pay for learning materials, therapy resources and vocational activities. Change
   this if your funds are used differently. It appears 5 seconds after the home page is opened or reloaded, and on no other page.
